@@ -178,7 +178,7 @@ class FlexFormUtility
 
     private function getConfiguration($config)
     {
-        $pageId = $config['flexParentDatabaseRow']['pid'];
+        $pageId = (int)($config['effectivePid'] ?? $config['flexParentDatabaseRow']['pid']);
         $siteFinder = GeneralUtility::makeInstance(\TYPO3\CMS\Core\Site\SiteFinder::class);
         $site = $siteFinder->getSiteByPageId($pageId);
 
