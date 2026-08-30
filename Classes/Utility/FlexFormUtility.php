@@ -178,7 +178,19 @@ class FlexFormUtility
 
     private function getConfiguration($config)
     {
-        $pageId = (int)($config['effectivePid'] ?? $config['flexParentDatabaseRow']['pid']);
+        $pageId = (int)($config['flexParentDatabaseRow']['pid'] ?? 0);
+
+        if ($pageId < 0) {
+            // A negative pid means "insert after record with this uid" - resolve the
+            // sibling record's own pid to get the real, positive page id.
+            $siblingRecord = \TYPO3\CMS\Backend\Utility\BackendUtility::getRecord(
+                $config['table'] ?? 'tt_content',
+                abs($pageId),
+                'pid'
+            );
+            $pageId = (int)($siblingRecord['pid'] ?? 0);
+        }
+
         $siteFinder = GeneralUtility::makeInstance(\TYPO3\CMS\Core\Site\SiteFinder::class);
         $site = $siteFinder->getSiteByPageId($pageId);
 
