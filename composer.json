@@ -1,5 +1,5 @@
 {
-    "name": "dms/microtango",
+    "name": "taketool/microtango",
     "type": "typo3-cms-extension",
     "description": "Microtango Typo3 integration. Requires subscription from DMS. Will include the Microtango REST API to show your cloud data.",
     "license": [
