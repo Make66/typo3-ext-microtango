@@ -14,7 +14,7 @@ $EM_CONF[$_EXTKEY] = array (
   'title' => 'Microtango',
   'description' => 'Microtango Typo3 integration. Requires subscription from DMS. Will include the Microtango REST API to show your cloud data.',
   'category' => 'plugin',
-  'version' => '1.5.2',
+  'version' => '12.0.0',
   'state' => 'stable',
   'uploadfolder' => false,
   'clearcacheonload' => true,
@@ -25,7 +25,7 @@ $EM_CONF[$_EXTKEY] = array (
   array (
     'depends' => 
     array (
-      'typo3' => '10.0.0-11.99.99',
+      'typo3' => '12.4.0-12.4.99',
     ),
     'conflicts' => 
     array (

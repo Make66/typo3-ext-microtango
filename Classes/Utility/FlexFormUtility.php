@@ -64,39 +64,39 @@ class FlexFormUtility
         $templateList = [];
         $i = 0;
 
-        $templateList[$i++] = ['Standard', 'default'];
+        $templateList[$i++] = ['label' => 'Standard', 'value' => 'default'];
 
         if (!empty($settings['courserowtemplate1']))
-            $templateList[$i++] = ['Template 1', 'template1'];
+            $templateList[$i++] = ['label' => 'Template 1', 'value' => 'template1'];
 
         if (!empty($settings['courserowtemplate2']))
-            $templateList[$i++] = ['Template 2', 'template2'];
+            $templateList[$i++] = ['label' => 'Template 2', 'value' => 'template2'];
 
         if (!empty($settings['courserowtemplate3']))
-            $templateList[$i++] = ['Template 3', 'template3'];
+            $templateList[$i++] = ['label' => 'Template 3', 'value' => 'template3'];
 
         if (!empty($settings['courserowtemplate4']))
-            $templateList[$i++] = ['Template 4', 'template4'];
+            $templateList[$i++] = ['label' => 'Template 4', 'value' => 'template4'];
 
         if (!empty($settings['courserowtemplate5']))
-            $templateList[$i++] = ['Template 5', 'template5'];
+            $templateList[$i++] = ['label' => 'Template 5', 'value' => 'template5'];
 
         if (!empty($settings['courserowtemplate6']))
-            $templateList[$i++] = ['Template 6', 'template6'];
+            $templateList[$i++] = ['label' => 'Template 6', 'value' => 'template6'];
 
         if (!empty($settings['courserowtemplate7']))
-            $templateList[$i++] = ['Template 7', 'template7'];
+            $templateList[$i++] = ['label' => 'Template 7', 'value' => 'template7'];
 
         if (!empty($settings['courserowtemplate8']))
-            $templateList[$i++] = ['Template 8', 'template8'];
+            $templateList[$i++] = ['label' => 'Template 8', 'value' => 'template8'];
 
         if (!empty($settings['courserowtemplate9']))
-            $templateList[$i++] = ['Template 9', 'template9'];
+            $templateList[$i++] = ['label' => 'Template 9', 'value' => 'template9'];
 
-        $templateList[$i++] = ['Individuell', 'individual'];
-        // $templateList[$i++] = ['ID', 'id'];
+        $templateList[$i++] = ['label' => 'Individuell', 'value' => 'individual'];
+        // $templateList[$i++] = ['label' => 'ID', 'value' => 'id'];
 
-        $config['items'] = array_merge($config['items'], $templateList);
+        $config['items'] = array_merge($config['items'] ?? [], $templateList);
 
         return $config;
     }
@@ -106,11 +106,11 @@ class FlexFormUtility
         $templateList = [];
         $i = 0;
 
-        $templateList[$i++] = ['Standard', 'default'];
-        $templateList[$i++] = ['Individuell', 'individual'];
-        // $templateList[$i++] = ['ID', 'id'];
+        $templateList[$i++] = ['label' => 'Standard', 'value' => 'default'];
+        $templateList[$i++] = ['label' => 'Individuell', 'value' => 'individual'];
+        // $templateList[$i++] = ['label' => 'ID', 'value' => 'id'];
 
-        $config['items'] = array_merge($config['items'], $templateList);
+        $config['items'] = array_merge($config['items'] ?? [], $templateList);
 
         return $config;
     }
@@ -118,22 +118,22 @@ class FlexFormUtility
     public function getSortFields(array $config)
     {
         $config['items'] = [
-            ['Name', 'name'],
-            ['Bezeichnung', 'subject'],
-            ['Start Datum', 'startdate'],
-            ['Start Datum (absteigend)', 'startdate desc'],
-            ['Start Zeit', 'starttime'],
-            ['Start Wochentag', 'startweekday'],
-            ['Start Wochentag  (absteigend)', 'startweekday desc'],
-            ['Ende Datum', 'enddate'],
-            ['Ende Datum (absteigend)', 'enddate'],
-            ['Ende Zeit', 'endtime'],
-            ['Ende Wochentag', 'endweekday desc'],
-            ['Ende Wochentag (absteigend)', 'endweekday desc'],
-            ['Saal', 'hallname'],
-            ['Webkategorie', 'webcategory'],
-            ['Kategorie', 'category'],
-            ['Verfügbarkeit', 'availability']
+            ['label' => 'Name', 'value' => 'name'],
+            ['label' => 'Bezeichnung', 'value' => 'subject'],
+            ['label' => 'Start Datum', 'value' => 'startdate'],
+            ['label' => 'Start Datum (absteigend)', 'value' => 'startdate desc'],
+            ['label' => 'Start Zeit', 'value' => 'starttime'],
+            ['label' => 'Start Wochentag', 'value' => 'startweekday'],
+            ['label' => 'Start Wochentag  (absteigend)', 'value' => 'startweekday desc'],
+            ['label' => 'Ende Datum', 'value' => 'enddate'],
+            ['label' => 'Ende Datum (absteigend)', 'value' => 'enddate'],
+            ['label' => 'Ende Zeit', 'value' => 'endtime'],
+            ['label' => 'Ende Wochentag', 'value' => 'endweekday desc'],
+            ['label' => 'Ende Wochentag (absteigend)', 'value' => 'endweekday desc'],
+            ['label' => 'Saal', 'value' => 'hallname'],
+            ['label' => 'Webkategorie', 'value' => 'webcategory'],
+            ['label' => 'Kategorie', 'value' => 'category'],
+            ['label' => 'Verfügbarkeit', 'value' => 'availability']
         ];
 
         return $config;
@@ -142,7 +142,7 @@ class FlexFormUtility
     private function getRestKey($config)
     {
         $config = $this->getConfiguration($config);
-        $restKey = trim($config['restkey']);
+        $restKey = trim((string)($config['restkey'] ?? ''));
 
         if (empty($restKey))
             throw new \RuntimeException('REST-Key not found. Check settings and/or sites configuration.');
@@ -166,12 +166,12 @@ class FlexFormUtility
         $optionList = [];
         $i = 0;
 
-        foreach ($values as $o) {
-            $optionList[$i] = [0 => $o, 1 => $o];
+        foreach ((array)$values as $o) {
+            $optionList[$i] = ['label' => (string)$o, 'value' => (string)$o];
             $i++;
         }
 
-        $config['items'] = array_merge($config['items'], $optionList);
+        $config['items'] = array_merge($config['items'] ?? [], $optionList);
 
         return $config;
     }
@@ -196,7 +196,7 @@ class FlexFormUtility
 
         if(!$site->getAttribute('mtSiteActive'))
         {
-            $settings = array_merge($GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['microtango']);
+            $settings = $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['microtango'] ?? [];
         }
         else
         {
